@@ -1,0 +1,2430 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MA Matholi'ul Falah</title>
+
+    <!-- Framework & Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-dark: #115e59;
+            --accent: #f59e0b;
+            --light: #f8fafc;
+            --dark: #0f172a;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+        }
+
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Animations */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .animate-fadeIn {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        /* Custom Styles */
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f766e 0%, #115e59 50%, #0d9488 100%);
+        }
+
+        .shadow-soft {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(15, 118, 110, 0.15);
+        }
+
+        .section-padding {
+            padding-top: 5rem;
+            padding-bottom: 5rem;
+        }
+
+        @media (min-width: 1024px) {
+            .section-padding {
+                padding-top: 7rem;
+                padding-bottom: 7rem;
+            }
+        }
+
+        /* Page Transitions */
+        .page-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            display: none;
+        }
+
+        .page-section.active {
+            opacity: 1;
+            transform: translateY(0);
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, var(--primary), var(--primary-dark));
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, var(--primary-dark), #0d9488);
+        }
+    </style>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: 'var(--primary)',
+                        'primary-dark': 'var(--primary-dark)',
+                        accent: 'var(--accent)',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'display': ['Playfair Display', 'serif'],
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'fade-in': 'fadeIn 0.5s ease-in',
+                        'slide-up': 'slideUp 0.3s ease-out',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(10px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="text-gray-800 bg-white">
+
+    <!-- Notification System -->
+    <div id="notification"
+        class="fixed bottom-6 right-6 z-50 max-w-sm p-4 rounded-xl shadow-2xl bg-white border-l-4 border-emerald-500 transform translate-x-full transition-transform duration-300">
+        <div class="flex items-start gap-3">
+            <div id="notif-icon" class="text-emerald-500 mt-0.5">
+                <i data-lucide="check-circle" class="w-5 h-5"></i>
+            </div>
+            <div class="flex-1">
+                <div id="notif-message" class="text-sm font-medium text-gray-800">Pesan terkirim!</div>
+            </div>
+            <button onclick="hideNotification()" class="text-gray-400 hover:text-gray-600">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-effect shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 lg:h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-3 cursor-pointer group" onclick="handleSecretClick()">
+                    <div class="relative">
+                        <div
+                            class="w-10 h-10 bg-gradient-to-br from-primary to-primary-dark rounded-xl flex items-center justify-center text-white shadow-lg group-hover:scale-105 transition-transform">
+                            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                        </div>
+                        <div class="absolute -top-1 -right-1 w-4 h-4 bg-accent rounded-full animate-pulse"></div>
+                    </div>
+                    <div>
+                        <div class="text-lg lg:text-xl font-display font-bold text-primary">MA Matholi'ul Falah</div>
+                        <div class="text-[10px] text-gray-500 uppercase tracking-wider font-medium">Madrasah Aliyah
+                            Terpadu</div>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center gap-8">
+                    <a onclick="showPage('home')"
+                        class="text-sm font-medium text-gray-700 hover:text-primary cursor-pointer transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all hover:after:w-full">Beranda</a>
+
+                    <div class="relative group">
+                        <button
+                            class="text-sm font-medium text-gray-700 hover:text-primary flex items-center gap-1 transition-colors">
+                            Profil <i data-lucide="chevron-down"
+                                class="w-4 h-4 transition-transform group-hover:rotate-180"></i>
+                        </button>
+                        <div
+                            class="absolute top-full left-1/2 -translate-x-1/2 mt-4 w-48 bg-white rounded-xl shadow-xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 border before:absolute before:-top-2 before:left-1/2 before:-translate-x-1/2 before:w-4 before:h-4 before:bg-white before:rotate-45 before:border-l before:border-t">
+                            <a onclick="showPage('about')"
+                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer hover:text-primary transition-colors">Tentang
+                                Madrasah</a>
+                            <a onclick="showPage('visimisi')"
+                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer hover:text-primary transition-colors">Visi
+                                & Misi</a>
+                            <a onclick="showPage('teachers')"
+                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer hover:text-primary transition-colors">GTK</a>
+                        </div>
+                    </div>
+
+                    <a onclick="showPage('achievements')"
+                        class="text-sm font-medium text-gray-700 hover:text-primary cursor-pointer transition-colors">Prestasi</a>
+
+                    <div class="relative group">
+                        <button
+                            class="text-sm font-medium text-gray-700 hover:text-primary flex items-center gap-1 transition-colors">
+                            Informasi <i data-lucide="chevron-down"
+                                class="w-4 h-4 transition-transform group-hover:rotate-180"></i>
+                        </button>
+                        <div
+                            class="absolute top-full left-1/2 -translate-x-1/2 mt-4 w-48 bg-white rounded-xl shadow-xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 border before:absolute before:-top-2 before:left-1/2 before:-translate-x-1/2 before:w-4 before:h-4 before:bg-white before:rotate-45 before:border-l before:border-t">
+                            <a onclick="showPage('announcements')"
+                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer hover:text-primary transition-colors">Pengumuman</a>
+                            <a onclick="showPage('facilities')"
+                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer hover:text-primary transition-colors">Fasilitas</a>
+                            <a onclick="showPage('gallery')"
+                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer hover:text-primary transition-colors">Galeri</a>
+                        </div>
+                    </div>
+
+                    <a onclick="showPage('ppdb')"
+                        class="text-sm font-medium text-primary hover:text-primary-dark cursor-pointer font-semibold bg-primary/10 px-4 py-2 rounded-lg transition-colors">Pendaftaran</a>
+                    <a onclick="showPage('contact')"
+                        class="text-sm font-medium text-gray-700 hover:text-primary cursor-pointer transition-colors">Kontak</a>
+
+                    <button onclick="showPage('login')"
+                        class="bg-gradient-to-r from-primary to-primary-dark text-white px-5 py-2.5 rounded-lg font-medium hover:shadow-lg transition-all shadow-md">
+                        Login
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button"
+                    class="lg:hidden text-gray-700 p-2 rounded-lg hover:bg-gray-100 transition-colors">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="lg:hidden hidden bg-white border-t shadow-lg">
+            <div class="px-4 py-3 space-y-1">
+                <a onclick="showPage('home')"
+                    class="block px-3 py-3 text-gray-700 hover:text-primary hover:bg-gray-50 rounded-lg cursor-pointer font-medium">Beranda</a>
+                <a onclick="showPage('about')"
+                    class="block px-3 py-3 text-gray-700 hover:text-primary hover:bg-gray-50 rounded-lg cursor-pointer font-medium">Profil
+                    Madrasah</a>
+                <a onclick="showPage('achievements')"
+                    class="block px-3 py-3 text-gray-700 hover:text-primary hover:bg-gray-50 rounded-lg cursor-pointer font-medium">Prestasi</a>
+                <a onclick="showPage('ppdb')"
+                    class="block px-3 py-3 text-primary font-semibold hover:bg-primary/5 rounded-lg cursor-pointer">Pendaftaran</a>
+                <a onclick="showPage('login')"
+                    class="block px-3 py-3 text-gray-700 hover:text-primary hover:bg-gray-50 rounded-lg cursor-pointer font-medium">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-16 lg:pt-20">
+
+        <!-- Home Page -->
+        <section id="home" class="page-section active">
+            <!-- Hero Section with Background -->
+            <div class="relative min-h-screen flex items-center overflow-hidden gradient-bg">
+                <!-- Background Pattern -->
+                <div class="absolute inset-0 opacity-10">
+                    <div class="absolute inset-0"
+                        style="background-image: url('img/bg.png'); background-size: cover; background-position: center;">
+                    </div>
+                </div>
+
+                <!-- Animated Elements -->
+                <div class="absolute top-20 left-10 w-16 h-16 bg-accent/20 rounded-full animate-float"></div>
+                <div class="absolute bottom-20 right-10 w-24 h-24 bg-white/10 rounded-full animate-float"
+                    style="animation-delay: 0.5s;"></div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-20 lg:py-28">
+                    <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                        <div class="animate-fadeIn">
+                            <div
+                                class="inline-flex items-center gap-2 px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full text-sm font-medium text-white mb-6 border border-white/30">
+                                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                Pendaftaran PMBM TA 2026/2027 Telah Dibuka
+                            </div>
+
+                            <h1 class="text-4xl lg:text-6xl font-display font-bold text-white mb-6 leading-tight">
+                                Mencetak Generasi <span class="text-accent italic block mt-2">Ulama & Intelektual</span>
+                            </h1>
+
+                            <p class="text-lg text-white/90 mb-8 max-w-xl leading-relaxed">
+                                Selamat Datang di Madrasah Aliyah Matholi'ul Falah. Institusi pendidikan Islam terpadu
+                                yang mengedepankan akhlakul karimah, keunggulan akademik, dan pembentukan karakter
+                                Qur'ani.
+                            </p>
+
+                            <div class="flex flex-wrap gap-4">
+                                <button onclick="showPage('ppdb')"
+                                    class="bg-accent text-gray-900 px-6 py-3 rounded-lg font-semibold hover:bg-amber-400 transition-all flex items-center gap-2 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                                    Informasi Pendaftaran <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </button>
+
+                                <button onclick="showPage('about')"
+                                    class="bg-white/20 backdrop-blur-sm border border-white/30 text-white px-6 py-3 rounded-lg font-semibold hover:bg-white/30 transition-all flex items-center gap-2">
+                                    <i data-lucide="book-open" class="w-4 h-4"></i> Pelajari Profil
+                                </button>
+                            </div>
+
+                            <!-- Quick Stats -->
+                            <div class="grid grid-cols-3 gap-4 mt-12">
+                                <div class="text-center p-4 bg-white/10 rounded-xl backdrop-blur-sm">
+                                    <div class="text-2xl lg:text-3xl font-bold text-white">30</div>
+                                    <div class="text-xs text-white/80">Guru & Staff</div>
+                                </div>
+                                <div class="text-center p-4 bg-white/10 rounded-xl backdrop-blur-sm">
+                                    <div class="text-2xl lg:text-3xl font-bold text-white">117</div>
+                                    <div class="text-xs text-white/80">Siswa Aktif</div>
+                                </div>
+                                <div class="text-center p-4 bg-white/10 rounded-xl backdrop-blur-sm">
+                                    <div class="text-2xl lg:text-3xl font-bold text-white">1998</div>
+                                    <div class="text-xs text-white/80">Tahun Berdiri</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hero Image -->
+                        <div class="relative hidden lg:block">
+                            <div
+                                class="relative rounded-2xl overflow-hidden shadow-2xl transform rotate-1 hover:rotate-0 transition-transform duration-300">
+                                <img src="img/sekolah.png" alt="Gedung MA Matholi'ul Falah"
+                                    class="w-full h-[500px] object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-primary/30 to-transparent"></div>
+                            </div>
+
+                            <!-- Decorative Elements -->
+                            <div class="absolute -top-6 -left-6 w-32 h-32 bg-accent/20 rounded-2xl -z-10"></div>
+                            <div class="absolute -bottom-6 -right-6 w-40 h-40 bg-white/10 rounded-full -z-10"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scroll Indicator -->
+                <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+                    <i data-lucide="chevron-down" class="w-6 h-6 text-white"></i>
+                </div>
+            </div>
+
+            <!-- About Preview -->
+            <div class="section-padding bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                        <div class="relative">
+                            <div class="relative rounded-2xl overflow-hidden shadow-soft">
+                                <img src="img/kegiatan1.png" alt="Kegiatan Belajar" class="w-full h-auto">
+                                <div class="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent"></div>
+                            </div>
+                            <div class="absolute -bottom-4 -right-4 w-24 h-24 bg-accent rounded-2xl -z-10"></div>
+                        </div>
+
+                        <div class="space-y-6">
+                            <div>
+                                <span class="text-sm font-semibold text-accent uppercase tracking-wider">Tentang
+                                    Kami</span>
+                                <h2 class="text-3xl lg:text-4xl font-display font-bold text-gray-900 mt-2">Madrasah
+                                    Berkualitas Sejak 1998</h2>
+                            </div>
+
+                            <p class="text-gray-600 leading-relaxed">
+                                MA Matholi’ul Falah berdiri sejak tahun 1998 sebagai lembaga pendidikan Islam yang
+                                berakar dari tradisi pondok pesantren di Desa Langgenharjo. Berlandaskan nilai-nilai
+                                keislaman yang kuat, kami menghadirkan pendidikan yang memadukan kurikulum nasional dan
+                                pembinaan agama secara menyeluruh untuk membentuk generasi muslim yang berilmu,
+                                berakhlak, dan siap menghadapi tantangan zaman.
+                            </p>
+
+                            <div class="space-y-4">
+                                <div class="flex items-start gap-3">
+                                    <div
+                                        class="w-8 h-8 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                                        <i data-lucide="check-circle" class="w-4 h-4 text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900">Akreditasi B</h4>
+                                        <p class="text-sm text-gray-600">Terakreditasi B dari Kementerian Agama Republik
+                                            Indonesia</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3">
+                                    <div
+                                        class="w-8 h-8 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                                        <i data-lucide="users" class="w-4 h-4 text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900">Guru Berkompeten</h4>
+                                        <p class="text-sm text-gray-600">Guru dan pengajar berpengalaman dengan
+                                            kualifikasi</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button onclick="showPage('about')"
+                                class="inline-flex items-center gap-2 text-primary font-semibold hover:text-primary-dark transition-colors">
+                                Selengkapnya <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Programs Section -->
+            <div class="section-padding bg-gradient-to-b from-white to-gray-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-12 lg:mb-16">
+                        <span class="text-sm font-semibold text-accent uppercase tracking-wider">Program Unggulan</span>
+                        <h2 class="text-3xl lg:text-4xl font-display font-bold text-gray-900 mt-2">Kurikulum Terpadu &
+                            Komprehensif</h2>
+                        <p class="text-gray-600 max-w-2xl mx-auto mt-4">Kami menyediakan program pendidikan yang lengkap
+                            untuk mengembangkan potensi siswa secara maksimal</p>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                        <!-- Program 1 -->
+                        <div class="bg-white p-6 rounded-2xl shadow-soft border border-gray-100 card-hover">
+                            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+                                <i data-lucide="book-open" class="w-6 h-6 text-primary"></i>
+                            </div>
+                            <h4 class="font-semibold text-gray-900 text-lg mb-2">Tahfidz Al-Qur'an</h4>
+                            <p class="text-sm text-gray-600">Program menghafal Al-Qur'an dengan metode mutqin dan sanad
+                                bersambung kepada Rasulullah</p>
+                        </div>
+
+                        <!-- Program 2 -->
+                        <div class="bg-white p-6 rounded-2xl shadow-soft border border-gray-100 card-hover">
+                            <div class="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center mb-4">
+                                <i data-lucide="globe" class="w-6 h-6 text-accent"></i>
+                            </div>
+                            <h4 class="font-semibold text-gray-900 text-lg mb-2">Bilingual Program</h4>
+                            <p class="text-sm text-gray-600">Pembelajaran bilingual Arab-Inggris untuk mempersiapkan
+                                siswa di era globalisasi</p>
+                        </div>
+
+                        <!-- Program 3 -->
+                        <div class="bg-white p-6 rounded-2xl shadow-soft border border-gray-100 card-hover">
+                            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+                                <i data-lucide="microscope" class="w-6 h-6 text-primary"></i>
+                            </div>
+                            <h4 class="font-semibold text-gray-900 text-lg mb-2">Lab Sains Modern</h4>
+                            <p class="text-sm text-gray-600">Laboratorium sains lengkap untuk eksperimen fisika, kimia,
+                                dan biologi</p>
+                        </div>
+
+                        <!-- Program 4 -->
+                        <div class="bg-white p-6 rounded-2xl shadow-soft border border-gray-100 card-hover">
+                            <div class="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center mb-4">
+                                <i data-lucide="cpu" class="w-6 h-6 text-accent"></i>
+                            </div>
+                            <h4 class="font-semibold text-gray-900 text-lg mb-2">Teknologi Informasi</h4>
+                            <p class="text-sm text-gray-600">Pembelajaran komputer dan teknologi informasi untuk
+                                menghadapi revolusi industri 4.0</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gallery Preview -->
+            <div class="section-padding bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                        <div>
+                            <span class="text-sm font-semibold text-accent uppercase tracking-wider">Galeri
+                                Kegiatan</span>
+                            <h2 class="text-3xl lg:text-4xl font-display font-bold text-gray-900 mt-2">Momen Inspiratif
+                                di MA Matholi'ul Falah</h2>
+                        </div>
+                        <button onclick="showPage('gallery')"
+                            class="inline-flex items-center gap-2 text-primary font-semibold hover:text-primary-dark transition-colors">
+                            Lihat Semua Galeri <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="relative rounded-xl overflow-hidden aspect-square group">
+                            <img src="img/kegiatan2.png" alt="Kegiatan 2"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            </div>
+                        </div>
+                        <div class="relative rounded-xl overflow-hidden aspect-square group">
+                            <img src="img/kegiatan3.png" alt="Kegiatan 3"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            </div>
+                        </div>
+                        <div class="relative rounded-xl overflow-hidden aspect-square group">
+                            <img src="img/kegiatan4.png" alt="Kegiatan 4"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            </div>
+                        </div>
+                        <div class="relative rounded-xl overflow-hidden aspect-square group">
+                            <img src="img/kegiatan5.png" alt="Kegiatan 5"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Section -->
+            <div class="section-padding gradient-bg">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="relative bg-white rounded-3xl p-8 lg:p-12 shadow-2xl overflow-hidden">
+                        <div
+                            class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-primary/10 to-accent/10 rounded-full -translate-y-32 translate-x-32">
+                        </div>
+
+                        <div class="relative z-10 text-center max-w-3xl mx-auto">
+                            <h3 class="text-3xl lg:text-5xl font-display font-bold text-gray-900 mb-6">
+                                Bergabunglah Dengan Keluarga Besar <span class="text-primary">MA Matholi'ul Falah</span>
+                            </h3>
+
+                            <p class="text-lg text-gray-600 mb-8">
+                                Pendaftaran Gelombang I Tahun Ajaran 2026/2027 telah dibuka. Daftarkan diri Anda
+                                sekarang dan dapatkan fasilitas seragam gratis.
+                            </p>
+
+                            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                                <button onclick="showPage('register-form')"
+                                    class="bg-gradient-to-r from-primary to-primary-dark text-white px-8 py-3 rounded-lg font-semibold hover:shadow-xl transition-all shadow-lg hover:-translate-y-0.5">
+                                    Daftar Sekarang
+                                </button>
+
+                                <a href="https://drive.google.com/file/d/1FTeEJY6fwe2UEgecWGUNQavPE9xo7odg/view"
+                                    target="_blank"
+                                    class="border-2 border-primary text-primary px-8 py-3 rounded-lg font-semibold hover:bg-primary hover:text-white transition-all flex items-center justify-center gap-2">
+                                    <i data-lucide="download" class="w-4 h-4"></i> Brosur PMBM
+                                </a>
+                            </div>
+
+                            <p class="text-sm text-gray-500 mt-6">
+                                Kuota terbatas. Pendaftaran gelombang I ditutup pada 28 Februari 2026
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Page -->
+        <section id="about" class="page-section">
+            <div class="section-padding bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <!-- Breadcrumb -->
+                    <div class="flex items-center gap-2 text-sm text-gray-500 mb-8">
+                        <a onclick="showPage('home')" class="hover:text-primary cursor-pointer">Beranda</a>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        <span class="text-primary font-medium">Profil Madrasah</span>
+                    </div>
+
+                    <div class="grid lg:grid-cols-2 gap-12 lg:gap-20">
+                        <div>
+                            <span class="text-sm font-semibold text-accent uppercase tracking-wider">Sejarah
+                                Panjang</span>
+                            <h2 class="text-3xl lg:text-4xl font-display font-bold text-gray-900 mt-2 mb-6">MA
+                                Matholi'ul Falah</h2>
+
+                            <div class="space-y-6 text-gray-600 leading-relaxed">
+                                <p>Madrasah Aliyah Matholi’ul Falah berdiri pada tahun 1998 untuk menampung lulusan MTs
+                                    Matholi’ul Falah serta lulusan MTs dan SMP di wilayah Kecamatan Juwana dan
+                                    sekitarnya yang ingin melanjutkan pendidikan agama Islam ke jenjang yang lebih
+                                    tinggi.</p>
+                                <p>Madrasah ini dirintis oleh KH. Sholihul Munawwar bersama para tokoh ulama lainnya
+                                    yang memiliki kepedulian terhadap pengembangan pendidikan Islam di Desa Langgenharjo
+                                    dan Kecamatan Juwana.</p>
+                                <p>Sebelumnya, KH. Sholihul Munawwar telah merintis pondok pesantren di Desa
+                                    Langgenharjo sejak sebelum kemerdekaan Republik Indonesia, yang kemudian berkembang
+                                    menjadi berbagai lembaga pendidikan formal dari PAUD hingga Madrasah Aliyah dan kini
+                                    dikelola oleh Yayasan Al Sholih.</p>
+                            </div>
+
+                            <!-- Milestones -->
+                            <div class="grid grid-cols-3 gap-6 mt-8">
+                                <div class="text-center p-4 bg-gray-50 rounded-xl">
+                                    <div class="text-2xl font-bold text-primary">1998</div>
+                                    <div class="text-xs text-gray-600">Tahun Berdiri</div>
+                                </div>
+                                <div class="text-center p-4 bg-gray-50 rounded-xl">
+                                    <div class="text-2xl font-bold text-primary">B</div>
+                                    <div class="text-xs text-gray-600">Akreditasi</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-6">
+                            <div class="relative rounded-2xl overflow-hidden shadow-xl">
+                                <img src="img/sekolah.png" alt="Gedung MA Matholi'ul Falah"
+                                    class="w-full h-64 lg:h-80 object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                                <div class="absolute bottom-4 left-4 text-white font-semibold">Gedung Utama MA
+                                    Matholi'ul Falah</div>
+                            </div>
+
+                            <div class="bg-primary/5 p-6 rounded-2xl border border-primary/10">
+                                <div class="flex items-start gap-4">
+                                    <div
+                                        class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                        <i data-lucide="quote" class="w-6 h-6 text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-700 italic">"Motto : <b>MAFA </b>( <b>M</b>y <b>A</b>ctifity
+                                            <b>F</b>or <b>A</b>llah SWT)"
+                                        </p>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vision & Mission Page -->
+        <section id="visimisi" class="page-section">
+            <div class="section-padding bg-gradient-to-b from-white to-gray-50">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-12">
+                        <span class="text-sm font-semibold text-accent uppercase tracking-wider">Pedoman
+                            Pendidikan</span>
+                        <h2 class="text-3xl lg:text-4xl font-display font-bold text-gray-900 mt-2">Visi & Misi</h2>
+                    </div>
+
+                    <div class="grid lg:grid-cols-2 gap-8 lg:gap-12">
+                        <!-- Vision Card -->
+                        <div
+                            class="bg-gradient-to-br from-primary to-primary-dark text-white p-8 lg:p-10 rounded-3xl shadow-xl">
+                            <div class="flex items-center gap-3 mb-6">
+                                <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+                                    <i data-lucide="eye" class="w-6 h-6"></i>
+                                </div>
+                                <span class="text-sm font-semibold text-accent uppercase tracking-wider">Visi
+                                    Madrasah</span>
+                            </div>
+                            <p class="text-2xl lg:text-3xl font-display font-bold leading-snug mb-4">
+                                <span class="text-accent">IMTAMAMIL</span><br>
+                                "Menuju Insan beriMan berTAqwa dengan ilmu Amaliah dan beramal Ilmiah"
+                            </p>
+                            <p class="text-white/80">Mewujudkan generasi muslim yang unggul dalam ilmu pengetahuan,
+                                teknologi, dan seni dengan berlandaskan iman dan takwa kepada Allah SWT.</p>
+                        </div>
+
+                        <!-- Mission Card -->
+                        <div class="bg-white p-8 lg:p-10 rounded-3xl shadow-soft border">
+                            <div class="flex items-center gap-3 mb-6">
+                                <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center">
+                                    <i data-lucide="target" class="w-6 h-6 text-primary"></i>
+                                </div>
+                                <span class="text-sm font-semibold text-primary uppercase tracking-wider">Misi
+                                    Madrasah</span>
+                            </div>
+                            <div class="space-y-6">
+                                <div class="flex items-start gap-4">
+                                    <div
+                                        class="w-8 h-8 bg-primary/10 text-primary rounded-lg flex items-center justify-center text-sm font-bold flex-shrink-0 mt-0.5">
+                                        1</div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 text-sm">Memberdayakan manusia untuk
+                                            dapat mengabdi kepada ALLAH SWT</h4>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div
+                                        class="w-8 h-8 bg-primary/10 text-primary rounded-lg flex items-center justify-center text-sm font-bold flex-shrink-0 mt-0.5">
+                                        2</div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 text-sm">Mendidik manusia untuk terampil,
+                                            berakhlaqul Karimah yang Qur'aniy</h4>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div
+                                        class="w-8 h-8 bg-primary/10 text-primary rounded-lg flex items-center justify-center text-sm font-bold flex-shrink-0 mt-0.5">
+                                        3</div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 text-sm">Menumbuhkan penghayatan dan
+                                            pengamalan nilai-nilai keimanan, keislaman, keihsanan dalam ibadah dan
+                                            tradisi</h4>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div
+                                        class="w-8 h-8 bg-primary/10 text-primary rounded-lg flex items-center justify-center text-sm font-bold flex-shrink-0 mt-0.5">
+                                        4</div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 text-sm">Melaksanakan proses tarbiyah
+                                            yang tertib, efisien dan efektif</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Teachers Page -->
+        <section id="teachers" class="page-section">
+            <div class="section-padding bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-12 lg:mb-16">
+                        <span class="text-sm font-semibold text-accent uppercase tracking-wider">Tim Pengajar</span>
+                        <h2 class="text-3xl lg:text-4xl font-display font-bold text-gray-900 mt-2">Guru & Tenaga
+                            Kependidikan</h2>
+                        <p class="text-gray-600 max-w-2xl mx-auto mt-4">Didukung oleh tenaga pendidik yang kompeten,
+                            berdedikasi, dan berpengalaman dalam bidangnya masing-masing</p>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                        <!-- Teacher Card 1 -->
+                        <div class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden card-hover">
+                            <div class="relative aspect-[3/4] overflow-hidden">
+                                <img src="img/user.png" alt="Nur Hamid, M.Pd." class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                            </div>
+                            <div class="p-6 text-center">
+                                <h4 class="font-bold text-gray-900 text-lg">Nur Hamid, M.Pd.</h4>
+                                <p class="text-sm text-primary font-medium mt-1">Kepala Madrasah</p>
+                            </div>
+                        </div>
+
+                        <!-- Teacher Card 2 -->
+                        <div class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden card-hover">
+                            <div class="relative aspect-[3/4] overflow-hidden">
+                                <img src="img/user.png" alt="KH. Sukarya, S.Pd.I." class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                            </div>
+                            <div class="p-6 text-center">
+                                <h4 class="font-bold text-gray-900 text-lg">KH. Sukarya, S.Pd.I.</h4>
+                                <p class="text-sm text-primary font-medium mt-1">Waka Kurikulum</p>
+                            </div>
+                        </div>
+
+                        <!-- Teacher Card 3 -->
+                        <div class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden card-hover">
+                            <div class="relative aspect-[3/4] overflow-hidden">
+                                <img src="img/user.png" alt="KH. A. Sunhadi, S.Ag." class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                            </div>
+                            <div class="p-6 text-center">
+                                <h4 class="font-bold text-gray-900 text-lg">KH. A. Sunhadi, S.Ag.</h4>
+                                <p class="text-sm text-primary font-medium mt-1">Waka Kesiswaan</p>
+                            </div>
+                        </div>
+
+                        <!-- Teacher Card 4 -->
+                        <div class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden card-hover">
+                            <div class="relative aspect-[3/4] overflow-hidden">
+                                <img src="img/user.png" alt="Drs. Subagyo" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                            </div>
+                            <div class="p-6 text-center">
+                                <h4 class="font-bold text-gray-900 text-lg">Drs. Subagyo</h4>
+                                <p class="text-sm text-primary font-medium mt-1">Waka Sarana Prasarana</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden card-hover">
+                            <div class="relative aspect-[3/4] overflow-hidden">
+                                <img src="img/user.png" alt="Drs. Subagyo" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                            </div>
+                            <div class="p-6 text-center">
+                                <h4 class="font-bold text-gray-900 text-lg">Taqwan Fitriyanto, S.Pd.I.</h4>
+                                <p class="text-sm text-primary font-medium mt-1">Wali Kelas XII</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden card-hover">
+                            <div class="relative aspect-[3/4] overflow-hidden">
+                                <img src="img/user.png" alt="Drs. Subagyo" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                            </div>
+                            <div class="p-6 text-center">
+                                <h4 class="font-bold text-gray-900 text-lg">Anis Nur Aisah, S.Pd.</h4>
+                                <p class="text-sm text-primary font-medium mt-1">Wali Kelas XI</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden card-hover">
+                            <div class="relative aspect-[3/4] overflow-hidden">
+                                <img src="img/user.png" alt="Drs. Subagyo" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                            </div>
+                            <div class="p-6 text-center">
+                                <h4 class="font-bold text-gray-900 text-lg">Siti Syafa'atun, S.Pd.</h4>
+                                <p class="text-sm text-primary font-medium mt-1">Wali Kelas X</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden card-hover">
+                            <div class="relative aspect-[3/4] overflow-hidden">
+                                <img src="img/user.png" alt="Drs. Subagyo" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                            </div>
+                            <div class="p-6 text-center">
+                                <h4 class="font-bold text-gray-900 text-lg">Widya Riyanti, S.Pd.</h4>
+                                <p class="text-sm text-primary font-medium mt-1">Wali Kelas Program Tahfidz</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden card-hover">
+                            <div class="relative aspect-[3/4] overflow-hidden">
+                                <img src="img/user.png" alt="Drs. Subagyo" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                            </div>
+                            <div class="p-6 text-center">
+                                <h4 class="font-bold text-gray-900 text-lg">Hadi, S.Pd.</h4>
+                                <p class="text-sm text-primary font-medium mt-1">Ketua Gugus Depan (Kagudep)</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden card-hover">
+                            <div class="relative aspect-[3/4] overflow-hidden">
+                                <img src="img/user.png" alt="Drs. Subagyo" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                            </div>
+                            <div class="p-6 text-center">
+                                <h4 class="font-bold text-gray-900 text-lg">Sunarti, S.Pd.</h4>
+                                <p class="text-sm text-primary font-medium mt-1">Bendahara BOS</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden card-hover">
+                            <div class="relative aspect-[3/4] overflow-hidden">
+                                <img src="img/user.png" alt="Drs. Subagyo" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                            </div>
+                            <div class="p-6 text-center">
+                                <h4 class="font-bold text-gray-900 text-lg">Sukeni, S.Pd.</h4>
+                                <p class="text-sm text-primary font-medium mt-1">Bendahara Madrasah</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden card-hover">
+                            <div class="relative aspect-[3/4] overflow-hidden">
+                                <img src="img/user.png" alt="Drs. Subagyo" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                            </div>
+                            <div class="p-6 text-center">
+                                <h4 class="font-bold text-gray-900 text-lg">Faiz Alim Rosyada, S.Pd.</h4>
+                                <p class="text-sm text-primary font-medium mt-1">Operator Madrasah</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden card-hover">
+                            <div class="relative aspect-[3/4] overflow-hidden">
+                                <img src="img/user.png" alt="Drs. Subagyo" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                            </div>
+                            <div class="p-6 text-center">
+                                <h4 class="font-bold text-gray-900 text-lg">K. Shohibi, S.Pd.I.</h4>
+                                <p class="text-sm text-primary font-medium mt-1">Guru Mata Pelajaran Kurikulum</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden card-hover">
+                            <div class="relative aspect-[3/4] overflow-hidden">
+                                <img src="img/user.png" alt="Drs. Subagyo" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                            </div>
+                            <div class="p-6 text-center">
+                                <h4 class="font-bold text-gray-900 text-lg">Muh Akhirul Salim, S.Pd.</h4>
+                                <p class="text-sm text-primary font-medium mt-1">Guru Mata Pelajaran Kurikulum</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden card-hover">
+                            <div class="relative aspect-[3/4] overflow-hidden">
+                                <img src="img/user.png" alt="Drs. Subagyo" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                            </div>
+                            <div class="p-6 text-center">
+                                <h4 class="font-bold text-gray-900 text-lg">Muhammad Rif'an Adib, S.Ag., M.Pd.</h4>
+                                <p class="text-sm text-primary font-medium mt-1">Guru Mata Pelajaran Kurikulum</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden card-hover">
+                            <div class="relative aspect-[3/4] overflow-hidden">
+                                <img src="img/user.png" alt="Drs. Subagyo" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                            </div>
+                            <div class="p-6 text-center">
+                                <h4 class="font-bold text-gray-900 text-lg">Muhammad Ainun Najib, S.Pd.</h4>
+                                <p class="text-sm text-primary font-medium mt-1">Guru Mata Pelajaran Kurikulum</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden card-hover">
+                            <div class="relative aspect-[3/4] overflow-hidden">
+                                <img src="img/user.png" alt="Drs. Subagyo" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                            </div>
+                            <div class="p-6 text-center">
+                                <h4 class="font-bold text-gray-900 text-lg">Rosita Umami, S.Pd.</h4>
+                                <p class="text-sm text-primary font-medium mt-1">Guru Mata Pelajaran Kurikulum</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden card-hover">
+                            <div class="relative aspect-[3/4] overflow-hidden">
+                                <img src="img/user.png" alt="Drs. Subagyo" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                            </div>
+                            <div class="p-6 text-center">
+                                <h4 class="font-bold text-gray-900 text-lg">KH. Abdul Hamid</h4>
+                                <p class="text-sm text-primary font-medium mt-1">Guru Mata Pelajaran Muatan Lokal</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden card-hover">
+                            <div class="relative aspect-[3/4] overflow-hidden">
+                                <img src="img/user.png" alt="Drs. Subagyo" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                            </div>
+                            <div class="p-6 text-center">
+                                <h4 class="font-bold text-gray-900 text-lg">K. Muhammad Sholihin </h4>
+                                <p class="text-sm text-primary font-medium mt-1">Guru Mata Pelajaran Muatan Lokal</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden card-hover">
+                            <div class="relative aspect-[3/4] overflow-hidden">
+                                <img src="img/user.png" alt="Drs. Subagyo" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                            </div>
+                            <div class="p-6 text-center">
+                                <h4 class="font-bold text-gray-900 text-lg">Ust. Susilo Hadi</h4>
+                                <p class="text-sm text-primary font-medium mt-1">Guru Mata Pelajaran Muatan Lokal</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden card-hover">
+                            <div class="relative aspect-[3/4] overflow-hidden">
+                                <img src="img/user.png" alt="Drs. Subagyo" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                            </div>
+                            <div class="p-6 text-center">
+                                <h4 class="font-bold text-gray-900 text-lg">Suja'i, M.S.I.</h4>
+                                <p class="text-sm text-primary font-medium mt-1">Guru Mata Pelajaran Muatan Lokal</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden card-hover">
+                            <div class="relative aspect-[3/4] overflow-hidden">
+                                <img src="img/user.png" alt="Drs. Subagyo" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                            </div>
+                            <div class="p-6 text-center">
+                                <h4 class="font-bold text-gray-900 text-lg">Ali Ahmadi, S.Pd.</h4>
+                                <p class="text-sm text-primary font-medium mt-1">Guru Mata Pelajaran Muatan Lokal</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden card-hover">
+                            <div class="relative aspect-[3/4] overflow-hidden">
+                                <img src="img/user.png" alt="Drs. Subagyo" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                            </div>
+                            <div class="p-6 text-center">
+                                <h4 class="font-bold text-gray-900 text-lg">KH. Tiharwi</h4>
+                                <p class="text-sm text-primary font-medium mt-1">Guru Program Diniyyah</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden card-hover">
+                            <div class="relative aspect-[3/4] overflow-hidden">
+                                <img src="img/user.png" alt="Drs. Subagyo" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                            </div>
+                            <div class="p-6 text-center">
+                                <h4 class="font-bold text-gray-900 text-lg">Muhammad Husain</h4>
+                                <p class="text-sm text-primary font-medium mt-1">Guru Program Diniyyah</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden card-hover">
+                            <div class="relative aspect-[3/4] overflow-hidden">
+                                <img src="img/user.png" alt="Drs. Subagyo" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                            </div>
+                            <div class="p-6 text-center">
+                                <h4 class="font-bold text-gray-900 text-lg">K. Muhammad Abdul Rozi</h4>
+                                <p class="text-sm text-primary font-medium mt-1">Guru Program Tahfidz</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden card-hover">
+                            <div class="relative aspect-[3/4] overflow-hidden">
+                                <img src="img/user.png" alt="Drs. Subagyo" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                            </div>
+                            <div class="p-6 text-center">
+                                <h4 class="font-bold text-gray-900 text-lg">Luthfia Nur Hasanah</h4>
+                                <p class="text-sm text-primary font-medium mt-1">Tata Usaha</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden card-hover">
+                            <div class="relative aspect-[3/4] overflow-hidden">
+                                <img src="img/user.png" alt="Drs. Subagyo" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                            </div>
+                            <div class="p-6 text-center">
+                                <h4 class="font-bold text-gray-900 text-lg">Muhammad Ihsan</h4>
+                                <p class="text-sm text-primary font-medium mt-1">Tata Usaha</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- [Achievements Page] -->
+        <section id="achievements" class="page-section">
+            <div class="section-padding bg-gray-50">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="text-center mb-16">
+                        <span class="text-accent font-bold tracking-widest uppercase text-xs">Hall of Fame</span>
+                        <h2 class="text-3xl lg:text-5xl font-display font-bold mt-3">Prestasi & Kebanggaan</h2>
+                        <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Dedikasi dan kerja keras siswa-siswi MA
+                            Matholi'ul Falah dalam mengukir sejarah gemilang.</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Achievement Item 1 -->
+                        <div class="bg-white rounded-3xl overflow-hidden shadow-soft border border-gray-100 group">
+                            <div class="h-56 overflow-hidden relative">
+                                <img src="img/prestasi2.png" alt="Piala"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                <div class="absolute top-4 left-4">
+                                    <span
+                                        class="bg-primary text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase">Akademik</span>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <div class="text-primary font-bold text-sm mb-2">Juara 1 Nasional</div>
+                                <h3 class="text-xl font-bold mb-3">Kompetisi Sains Madrasah (KSM) 2024</h3>
+                                <p class="text-gray-600 text-sm mb-6">Pencapaian luar biasa dalam bidang Matematika
+                                    Terintegrasi tingkat Kabupaten di Pati.</p>
+                                <div class="flex items-center gap-3 pt-4 border-t border-gray-50">
+                                    <div class="w-8 h-8 bg-gray-200 rounded-full"></div>
+                                    <div class="text-xs">
+                                        <div class="font-bold">Nur Ainun</div>
+                                        <div class="text-gray-500">Kelas XII Mipa</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Achievement Item 2 -->
+                        <div class="bg-white rounded-3xl overflow-hidden shadow-soft border border-gray-100 group">
+                            <div class="h-56 overflow-hidden relative">
+                                <img src="img/prestasi 1.png" alt="Qur'an"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                <div class="absolute top-4 left-4">
+                                    <span
+                                        class="bg-amber-500 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase">Non
+                                        Akademik</span>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <div class="text-amber-600 font-bold text-sm mb-2">Juara 1</div>
+                                <h3 class="text-xl font-bold mb-3">Lomba PBB Hari Pramuka 2025</h3>
+                                <p class="text-gray-600 text-sm mb-6">Mempertahankan gelar juara 1 dalam kegiatan HUT
+                                    Pramuka</p>
+                                <div class="flex items-center gap-3 pt-4 border-t border-gray-50">
+                                    <div class="w-8 h-8 bg-gray-200 rounded-full"></div>
+                                    <div class="text-xs">
+                                        <div class="font-bold">Team PBB MAFA</div>
+                                        <div class="text-gray-500">Kolektif</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Achievement Item 3 -->
+                        <div class="bg-white rounded-3xl overflow-hidden shadow-soft border border-gray-100 group">
+                            <div class="h-56 overflow-hidden relative">
+                                <img src="img/prestasi3.png" alt="Sports"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                <div class="absolute top-4 left-4">
+                                    <span
+                                        class="bg-blue-500 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase">Olahraga</span>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <div class="text-blue-600 font-bold text-sm mb-2">Juara 2 & 3</div>
+                                <h3 class="text-xl font-bold mb-3">Event Futsal 2025</h3>
+                                <p class="text-gray-600 text-sm mb-6">Juara 2 Putri dan Juara 3 Putra dalam event Futsal
+                                </p>
+                                <div class="flex items-center gap-3 pt-4 border-t border-gray-50">
+                                    <div class="w-8 h-8 bg-gray-200 rounded-full"></div>
+                                    <div class="text-xs">
+                                        <div class="font-bold">Team Fustal Putra & Putri MAFA</div>
+                                        <div class="text-gray-500">Kolektif</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="mt-16 bg-primary rounded-[2rem] p-8 lg:p-12 text-white flex flex-col lg:flex-row items-center justify-between gap-8">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-2">Ingin menjadi bagian dari sejarah kami?</h3>
+                            <p class="text-white/70">Daftarkan diri Anda sekarang dan kembangkan potensi terbaikmu di
+                                sini.</p>
+                        </div>
+                        <button onclick="showPage('ppdb')"
+                            class="bg-white text-primary px-8 py-3 rounded-full font-bold hover:bg-gray-100 transition-colors whitespace-nowrap">
+                            Gabung Sekarang
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- [Announcements Page] -->
+        <section id="announcements" class="page-section">
+            <div class="section-padding bg-white">
+                <div class="max-w-5xl mx-auto px-4">
+                    <div class="text-center mb-16">
+                        <span class="text-primary font-bold tracking-widest uppercase text-xs">Pusat Informasi</span>
+                        <h2 class="text-3xl lg:text-5xl font-display font-bold mt-3">Pengumuman Terbaru</h2>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- Announcement Card 1 -->
+                        <div
+                            class="group p-6 lg:p-8 rounded-3xl bg-gray-50 border border-transparent hover:border-primary/20 hover:bg-white hover:shadow-xl transition-all flex flex-col md:flex-row gap-6 items-start">
+                            <div
+                                class="w-full md:w-32 flex-shrink-0 flex flex-col items-center justify-center p-4 bg-white rounded-2xl shadow-sm">
+                                <span class="text-3xl font-bold text-primary">28</span>
+                                <span class="text-xs font-bold text-gray-500 uppercase tracking-widest">Feb 2026</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <span
+                                        class="px-3 py-1 bg-red-100 text-red-600 text-[10px] font-bold rounded-full uppercase tracking-tighter">Penting</span>
+                                    <span class="text-xs text-gray-400">Dilihat 1.2k kali</span>
+                                </div>
+                                <h3 class="text-xl font-bold mb-3 group-hover:text-primary transition-colors">Penutupan
+                                    Pendaftaran Gelombang 1</h3>
+                                <p class="text-gray-600 text-sm leading-relaxed mb-4">Diberitahukan kepada seluruh calon
+                                    wali murid bahwa pendaftaran Gelombang 1 akan ditutup pada akhir bulan ini. Pastikan
+                                    seluruh berkas telah terunggah dengan benar di portal PPDB.</p>
+                                <button
+                                    class="text-primary font-bold text-sm flex items-center gap-2 hover:gap-3 transition-all">
+                                    Baca Selengkapnya <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Announcement Card 2 -->
+                        <div
+                            class="group p-6 lg:p-8 rounded-3xl bg-gray-50 border border-transparent hover:border-primary/20 hover:bg-white hover:shadow-xl transition-all flex flex-col md:flex-row gap-6 items-start">
+                            <div
+                                class="w-full md:w-32 flex-shrink-0 flex flex-col items-center justify-center p-4 bg-white rounded-2xl shadow-sm">
+                                <span class="text-3xl font-bold text-primary">16</span>
+                                <span class="text-xs font-bold text-gray-500 uppercase tracking-widest">Februari
+                                    2026</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <span
+                                        class="px-3 py-1 bg-green-100 text-green-600 text-[10px] font-bold rounded-full uppercase tracking-tighter">Info</span>
+                                    <span class="text-xs text-gray-400">Dilihat 520 kali</span>
+                                </div>
+                                <h3 class="text-xl font-bold mb-3 group-hover:text-primary transition-colors">Libur
+                                    Bulan Ramadhan 1447</h3>
+                                <p class="text-gray-600 text-sm leading-relaxed mb-4">Sesuai kalender akademik, kegiatan
+                                    KBM diliburkan dalam rangka menyambut bulan suci ramadhan. Siswa diharapkan tetap
+                                    menjaga ibadah selama di rumah.</p>
+                                <button
+                                    class="text-primary font-bold text-sm flex items-center gap-2 hover:gap-3 transition-all">
+                                    Lihat Edaran <i data-lucide="file-text" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Announcement Card 3 -->
+                        <div
+                            class="group p-6 lg:p-8 rounded-3xl bg-gray-50 border border-transparent hover:border-primary/20 hover:bg-white hover:shadow-xl transition-all flex flex-col md:flex-row gap-6 items-start">
+                            <div
+                                class="w-full md:w-32 flex-shrink-0 flex flex-col items-center justify-center p-4 bg-white rounded-2xl shadow-sm">
+                                <span class="text-3xl font-bold text-primary">01</span>
+                                <span class="text-xs font-bold text-gray-500 uppercase tracking-widest">Mar 2026</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <span
+                                        class="px-3 py-1 bg-green-100 text-green-600 text-[10px] font-bold rounded-full uppercase tracking-tighter">Info</span>
+                                    <span class="text-xs text-gray-400">Dilihat 1k kali</span>
+                                </div>
+                                <h3 class="text-xl font-bold mb-3 group-hover:text-primary transition-colors">
+                                    Pendaftaran Gelombang 2 Akan Segera Dibuka</h3>
+                                <p class="text-gray-600 text-sm leading-relaxed mb-4">Kabar baik! Pendaftaran Gelombang
+                                    2 akan segera dibuka. Jangan lewatkan kesempatan untuk menjadi bagian dari sekolah
+                                    kami.
+                                    Segera daftarkan putra-putri Anda melalui portal PPDB dan pastikan seluruh berkas
+                                    terunggah dengan lengkap dan benar.</p>
+                                <button
+                                    class="text-primary font-bold text-sm flex items-center gap-2 hover:gap-3 transition-all">
+                                    Baca Selengkapnya <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pagination (Mock) -->
+                    <div class="mt-12 flex justify-center items-center gap-2">
+                        <button
+                            class="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center font-bold">1</button>
+                        <button
+                            class="w-10 h-10 rounded-xl bg-gray-100 text-gray-600 hover:bg-gray-200 transition-colors flex items-center justify-center font-bold">2</button>
+                        <button
+                            class="w-10 h-10 rounded-xl bg-gray-100 text-gray-600 hover:bg-gray-200 transition-colors flex items-center justify-center font-bold">3</button>
+                        <span class="mx-2 text-gray-400">...</span>
+                        <button
+                            class="w-10 h-10 rounded-xl bg-gray-100 text-gray-600 hover:bg-gray-200 transition-colors flex items-center justify-center">
+                            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Page -->
+        <section id="gallery" class="page-section">
+            <div class="section-padding bg-gradient-to-b from-white to-gray-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-12 lg:mb-16">
+                        <span class="text-sm font-semibold text-accent uppercase tracking-wider">Galeri
+                            Multimedia</span>
+                        <h2 class="text-3xl lg:text-4xl font-display font-bold text-gray-900 mt-2">Dokumentasi Kegiatan
+                            Madrasah</h2>
+                        <p class="text-gray-600 max-w-2xl mx-auto mt-4">Rekam jejak aktivitas pembelajaran,
+                            ekstrakurikuler, dan moment berharga di MA Matholi'ul Falah</p>
+                    </div>
+
+                    <!-- Gallery Grid -->
+                    <div class="grid grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6 mb-12">
+                        <div class="relative rounded-xl overflow-hidden aspect-square group">
+                            <img src="img/kegiatan1.png" alt="Kegiatan 1"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                                <span class="text-white text-sm font-medium">Peringatan Maulid Nabi Muhammad SAW</span>
+                            </div>
+                        </div>
+                        <div class="relative rounded-xl overflow-hidden aspect-square group">
+                            <img src="img/kegiatan2.png" alt="Kegiatan 2"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                                <span class="text-white text-sm font-medium">Zarkasi kelas XII Rafting di Sungai
+                                    Elo</span>
+                            </div>
+                        </div>
+                        <div class="relative rounded-xl overflow-hidden aspect-square group">
+                            <img src="img/kegiatan3.png" alt="Kegiatan 3"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                                <span class="text-white text-sm font-medium">Acara HUT Pramuka ke- 64 </span>
+                            </div>
+                        </div>
+                        <div class="relative rounded-xl overflow-hidden aspect-square group">
+                            <img src="img/kegiatan4.png" alt="Kegiatan 4"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                                <span class="text-white text-sm font-medium">Pembiasaan Tadarus Al-Qur'an di Pagi
+                                    Hari</span>
+                            </div>
+                        </div>
+                        <div class="relative rounded-xl overflow-hidden aspect-square group">
+                            <img src="img/kegiatan5.png" alt="Kegiatan 5"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                                <span class="text-white text-sm font-medium">Olahraga Bersama</span>
+                            </div>
+                        </div>
+                        <div class="relative rounded-xl overflow-hidden aspect-square group">
+                            <img src="img/kegiatan6.png" alt="Kegiatan 6"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                                <span class="text-white text-sm font-medium">Upacara Hari Kemerdekaan Ke-80</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Images -->
+                    <div class="relative rounded-2xl overflow-hidden shadow-lg">
+                        <img src="img/kegiatan7.png" alt="Kegiatan 7" class="w-full h-64 lg:h-80 object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent flex items-end p-6">
+                            <div class="text-white">
+                                <div class="text-sm font-semibold">Karnaval Haul K.H Sholihul Munawwar</div>
+                                <div class="text-xs opacity-90">Tim Paskibra MA MAFA menjadi bagian dalam kegiatan
+                                    karnaval
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Facilities Page -->
+        <section id="facilities" class="page-section">
+            <div class="section-padding bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-12 lg:mb-16">
+                        <span class="text-sm font-semibold text-accent uppercase tracking-wider">Infrastruktur</span>
+                        <h2 class="text-3xl lg:text-4xl font-display font-bold text-gray-900 mt-2">Fasilitas Pendidikan
+                            Lengkap</h2>
+                        <p class="text-gray-600 max-w-2xl mx-auto mt-4">Didukung dengan fasilitas modern untuk mendukung
+                            proses pembelajaran yang optimal</p>
+                    </div>
+
+                    <div class="grid lg:grid-cols-2 gap-8 lg:gap-12">
+                        <div class="space-y-6">
+                            <div
+                                class="flex items-start gap-4 p-6 bg-gray-50 rounded-2xl hover:bg-white hover:shadow-soft transition-all">
+                                <div
+                                    class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="book-open" class="w-6 h-6 text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 text-lg mb-2">Perpustakaan</h4>
+                                    <p class="text-gray-600">Koleksi lebih dari 10.000 buku dan ruang
+                                        baca yang nyaman</p>
+                                </div>
+                            </div>
+
+                            <div
+                                class="flex items-start gap-4 p-6 bg-gray-50 rounded-2xl hover:bg-white hover:shadow-soft transition-all">
+                                <div
+                                    class="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="cpu" class="w-6 h-6 text-accent"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 text-lg mb-2">Lab Komputer & TI</h4>
+                                    <p class="text-gray-600">3 laboratorium komputer dengan spesifikasi tinggi, jaringan
+                                        internet fiber optic, dan software terbaru.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="relative rounded-2xl overflow-hidden shadow-xl">
+                            <img src="img/sekolah.png" alt="Fasilitas Madrasah"
+                                class="w-full h-64 lg:h-80 object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PPDB Page -->
+        <section id="ppdb" class="page-section">
+            <div class="section-padding bg-gradient-to-b from-white to-gray-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-12 lg:mb-16">
+                        <h2 class="text-3xl lg:text-4xl font-display font-bold text-gray-900 mb-4">Penerimaan Murid Baru
+                            Madrasah</h2>
+                        <p class="text-gray-600 uppercase tracking-wider text-sm font-medium">Tahun Ajaran 2026/2027</p>
+                    </div>
+
+                    <div class="grid lg:grid-cols-3 gap-8 mb-12">
+                        <!-- Requirements -->
+                        <div class="bg-white p-8 rounded-2xl shadow-soft card-hover">
+                            <div class="flex items-center gap-3 mb-6">
+                                <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center">
+                                    <i data-lucide="file-check" class="w-6 h-6 text-primary"></i>
+                                </div>
+                                <h4 class="font-semibold text-gray-900 text-lg">Syarat Pendaftaran</h4>
+                            </div>
+                            <ul class="space-y-3 text-sm text-gray-600">
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-accent flex-shrink-0 mt-0.5"></i>
+                                    <span>Mengisi Formulir Pendaftaran Online/Offline</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-accent flex-shrink-0 mt-0.5"></i>
+                                    <span>Fotokopi Akta Kelahiran & Kartu Keluarga</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-accent flex-shrink-0 mt-0.5"></i>
+                                    <span>Fotokopi Ijazah & SD/MI dan SMP/MTs</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-accent flex-shrink-0 mt-0.5"></i>
+                                    <span>Fotokopi Rapor Semester GasalKelas IX</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-accent flex-shrink-0 mt-0.5"></i>
+                                    <span>Fotokopi KIP/KKS/PKH (jika ada)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-accent flex-shrink-0 mt-0.5"></i>
+                                    <span>Fotokopi Sertifikat Prestasi (jika ada)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-accent flex-shrink-0 mt-0.5"></i>
+                                    <span>Pasfoto 3×4 (latar merah) sebanyak 3 lembar</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Schedule -->
+                        <div class="bg-white p-8 rounded-2xl shadow-soft card-hover">
+                            <div class="flex items-center gap-3 mb-6">
+                                <div class="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center">
+                                    <i data-lucide="calendar" class="w-6 h-6 text-accent"></i>
+                                </div>
+                                <h4 class="font-semibold text-gray-900 text-lg">Jadwal Gelombang</h4>
+                            </div>
+                            <div class="space-y-4">
+                                <div
+                                    class="p-4 bg-gradient-to-r from-primary/5 to-primary/10 rounded-xl border-l-4 border-primary">
+                                    <p class="text-xs font-semibold text-primary uppercase mb-1">Gelombang I </p>
+                                    <p class="text-sm font-medium text-gray-700">12 Januari - 28 Februari 2026</p>
+                                    <p class="text-xs text-gray-500 mt-1">Gratis kain seragam 6 potong (Putih, Abu-abu,
+                                        Batik Madrasah, Hitam, Cokelat Pramuka Atasan & Bawahan).</p>
+                                </div>
+                                <div class="p-4 bg-amber-50 rounded-xl border-l-4 border-accent">
+                                    <p class="text-xs font-semibold text-amber-700 uppercase mb-1">Gelombang II</p>
+                                    <p class="text-sm font-medium text-gray-700">01 Maret - 30 April 2026</p>
+                                    <p class="text-xs text-gray-500 mt-1">Gratis kain seragam 4 potong (Putih, Abu-abu,
+                                        Batik Madrasah, Hitam)</p>
+                                </div>
+                                <div class="p-4 bg-gray-50 rounded-xl border-l-4 border-gray-300">
+                                    <p class="text-xs font-semibold text-gray-500 uppercase mb-1">Gelombang III</p>
+                                    <p class="text-sm font-medium text-gray-700">01 Mei - 11 Juni 2026</p>
+                                    <p class="text-xs text-gray-500 mt-1">Gratis kain seragam 2 potong (Putih & Abu-abu)
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Daftar Ulang (KOLOM BARU) -->
+                        <div class="bg-white p-8 rounded-2xl shadow-soft border card-hover">
+                            <div class="flex items-center gap-3 mb-6">
+                                <div class="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center">
+                                    <i data-lucide="clipboard-list" class="w-6 h-6 text-emerald-600"></i>
+                                </div>
+                                <h4 class="font-semibold text-gray-900 text-lg">Daftar Ulang</h4>
+                            </div>
+                            <ul class="space-y-4 text-sm text-gray-600">
+                                <li class="flex gap-3">
+                                    <p class="text-xs font-semibold text-gray-500 uppercase mb-1">Gelombang I</p>
+                                    <p class="text-sm font-medium text-gray-700">Senin - Sabtu, <br>2 s.d 7 Maret 2026
+                                    </p>
+                                </li>
+                                <li class="flex gap-3">
+                                    <p class="text-xs font-semibold text-gray-500 uppercase mb-1">Gelombang II</p>
+                                    <p class="text-sm font-medium text-gray-700">Senin - Sabtu, <br>4 s.d 9 Mei 2026</p>
+                                </li>
+                                <li class="flex gap-3">
+                                    <p class="text-xs font-semibold text-gray-500 uppercase mb-1">Gelombang III</p>
+                                    <p class="text-sm font-medium text-gray-700">Senin - Sabtu, <br>6 s.d 11 Juli 2026
+                                    </p>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Registration Methods -->
+                        <div
+                            class="bg-gradient-to-br from-primary to-primary-dark text-white p-8 rounded-2xl shadow-xl card-hover">
+                            <div class="flex items-center gap-3 mb-6">
+                                <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center">
+                                    <i data-lucide="mouse-pointer" class="w-6 h-6"></i>
+                                </div>
+                                <h4 class="font-semibold text-lg">Cara Mendaftar</h4>
+                            </div>
+                            <div class="space-y-8">
+                                <div class="flex gap-4">
+                                    <div
+                                        class="w-8 h-8 rounded-full bg-white text-primary flex items-center justify-center font-bold text-sm flex-shrink-0">
+                                        1</div>
+                                    <div>
+                                        <h5 class="font-semibold text-sm mb-2">Offline</h5>
+                                        <p class="text-xs text-white/70 leading-relaxed">
+                                            Datang langsung ke Kantor Sekretariat MA Matholi'ul Falah<br>
+                                            Senin-Kamis: 08.00-14.00 WIB<br>
+                                            Sabtu-Ahad: 08.00-11.30 WIB
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4">
+                                    <div
+                                        class="w-8 h-8 rounded-full bg-white text-primary flex items-center justify-center font-bold text-sm flex-shrink-0">
+                                        2</div>
+                                    <div>
+                                        <h5 class="font-semibold text-sm mb-2">Online</h5>
+                                        <p class="text-xs text-white/70 mb-4">Klik tombol di bawah untuk mengisi
+                                            formulir digital.</p>
+                                        <div class="space-y-3">
+                                            <button onclick="showPage('register-form')"
+                                                class="w-full bg-white text-primary py-3 rounded-lg font-semibold hover:bg-gray-100 transition-all shadow-lg flex items-center justify-center gap-2">
+                                                <i data-lucide="edit" class="w-4 h-4"></i> Formulir Online
+                                            </button>
+                                            <a href="https://drive.google.com/file/d/1FTeEJY6fwe2UEgecWGUNQavPE9xo7odg/view"
+                                                target="_blank"
+                                                class="w-full border border-white/30 text-white py-3 rounded-lg font-semibold hover:bg-white/10 transition-all flex items-center justify-center gap-2">
+                                                <i data-lucide="download" class="w-4 h-4"></i> Brosur PMBM
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Information -->
+                    <div
+                        class="bg-gradient-to-r from-primary/5 to-accent/5 p-8 rounded-2xl border border-primary/10 text-center">
+                        <div class="max-w-2xl mx-auto">
+                            <h4 class="font-semibold text-gray-900 text-lg mb-4">Butuh Bantuan Pendaftaran?</h4>
+                            <p class="text-gray-600 mb-6">Tim Panitia PMBM siap membantu Anda melalui kontak di bawah
+                                ini:</p>
+                            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                                <a href="https://wa.me/62895326361700" target="_blank"
+                                    class="bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition-all flex items-center gap-2">
+                                    <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp: 0895-3263-61700
+                                </a>
+                                <div class="text-gray-600 font-medium">
+                                    atau email: <span class="text-primary">mamafajuwana98@gmail.com</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Registration Form -->
+        <section id="register-form" class="page-section">
+            <div class="section-padding bg-gradient-to-b from-white to-gray-50">
+                <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="bg-white rounded-2xl shadow-2xl overflow-hidden border">
+                        <!-- Form Header -->
+                        <div class="bg-gradient-to-r from-primary to-primary-dark p-8 text-center text-white">
+                            <h2 class="text-2xl lg:text-3xl font-display font-bold mb-2">Formulir Pendaftaran Online
+                            </h2>
+                            <p class="text-white/80">Lengkapi data diri dan unggah berkas yang diperlukan</p>
+                        </div>
+
+                        <!-- Form Body -->
+                        <div class="p-8">
+                            <form id="biodata-form" class="space-y-6">
+                                <div class="grid sm:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Nama Lengkap</label>
+                                        <input type="text" name="nama" required
+                                            class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-colors">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Asal Sekolah</label>
+                                        <input type="text" name="asal" required
+                                            class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-colors">
+                                    </div>
+                                </div>
+
+                                <div class="grid sm:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Nomor
+                                            WhatsApp</label>
+                                        <input type="tel" name="whatsapp" required placeholder="08xxxxxxxxxx"
+                                            class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Jenis
+                                            Kelamin</label>
+                                        <select name="jk" required
+                                            class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none">
+                                            <option value="">Pilih Jenis Kelamin</option>
+                                            <option value="Laki-laki">Laki-laki</option>
+                                            <option value="Perempuan">Perempuan</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Alamat Lengkap</label>
+                                    <textarea name="alamat" required rows="3"
+                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none"></textarea>
+                                </div>
+
+                                <!-- File Upload -->
+                                <div
+                                    class="p-6 bg-gray-50 rounded-xl border-2 border-dashed border-gray-300 hover:border-primary transition-colors">
+                                    <div class="text-center">
+                                        <div
+                                            class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                                            <i data-lucide="upload-cloud" class="w-8 h-8 text-primary"></i>
+                                        </div>
+                                        <p class="font-medium text-gray-900 mb-2">Unggah Berkas Pendukung</p>
+                                        <p class="text-sm text-gray-500 mb-4">Format: PDF/JPG/PNG (maks. 5MB per file)
+                                        </p>
+                                        <label
+                                            class="inline-flex items-center gap-2 bg-primary text-white px-6 py-2 rounded-lg font-medium cursor-pointer hover:bg-primary-dark transition-colors">
+                                            <i data-lucide="folder-open" class="w-4 h-4"></i> Pilih Berkas
+                                            <input type="file" id="file-upload" class="hidden" multiple>
+                                        </label>
+                                        <p id="file-names" class="text-xs text-gray-500 mt-3"></p>
+                                    </div>
+                                </div>
+
+                                <div class="bg-blue-50 p-4 rounded-lg border border-blue-100">
+                                    <div class="flex items-start gap-3">
+                                        <i data-lucide="info" class="w-5 h-5 text-blue-500 flex-shrink-0 mt-0.5"></i>
+                                        <div class="text-sm text-blue-700">
+                                            <p class="font-medium mb-1">Informasi Penting</p>
+                                            <p>Setelah mengisi formulir, Anda akan mendapatkan nomor pendaftaran via
+                                                WhatsApp. Simpan nomor tersebut untuk keperluan verifikasi.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button type="submit"
+                                    class="w-full bg-gradient-to-r from-primary to-primary-dark text-white py-3 rounded-lg font-semibold hover:shadow-xl transition-all shadow-lg flex items-center justify-center gap-2">
+                                    <i data-lucide="send" class="w-4 h-4"></i> Kirim Pendaftaran
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login Page -->
+        <section id="login" class="page-section">
+            <div class="section-padding bg-gradient-to-b from-white to-gray-50">
+                <div class="max-w-md mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="bg-white rounded-2xl shadow-2xl overflow-hidden border">
+                        <div class="bg-gradient-to-r from-primary to-primary-dark p-8 text-center text-white">
+                            <div
+                                class="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i data-lucide="user-circle" class="w-10 h-10"></i>
+                            </div>
+                            <h2 class="text-2xl font-display font-bold">Login Portal</h2>
+                            <p class="text-white/80 text-sm mt-2">Masuk untuk mengakses informasi pribadi</p>
+                        </div>
+
+                        <div class="p-8">
+                            <form id="form-login" class="space-y-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Username / Email</label>
+                                    <input type="text" id="log-user" required
+                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none">
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                                    <input type="password" id="log-pass" required
+                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none">
+                                </div>
+
+                                <button type="submit"
+                                    class="w-full bg-gradient-to-r from-primary to-primary-dark text-white py-3 rounded-lg font-semibold hover:shadow-xl transition-all shadow-lg">
+                                    Masuk ke Portal
+                                </button>
+
+                                <div class="text-center pt-6 border-t">
+                                    <p class="text-sm text-gray-600">Belum punya akun? <a onclick="showPage('register')"
+                                            class="text-primary font-medium hover:text-primary-dark cursor-pointer">Daftar
+                                            Akun Baru</a></p>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Register Account Page -->
+        <section id="register" class="page-section">
+            <div class="section-padding bg-gradient-to-b from-white to-gray-50">
+                <div class="max-w-md mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="bg-white rounded-2xl shadow-2xl overflow-hidden border">
+                        <div class="bg-gradient-to-r from-primary to-primary-dark p-8 text-center text-white">
+                            <h2 class="text-2xl font-display font-bold">Daftar Akun Baru</h2>
+                            <p class="text-white/80 text-sm mt-2">Buat akun untuk memulai pendaftaran online</p>
+                        </div>
+
+                        <div class="p-8">
+                            <form id="form-reg" class="space-y-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Username</label>
+                                    <input type="text" id="reg-user" required
+                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none">
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                                    <input type="email" id="reg-email" required
+                                        class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none">
+                                </div>
+
+                                <div class="grid sm:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                                        <input type="password" id="reg-pass" required
+                                            class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Konfirmasi
+                                            Password</label>
+                                        <input type="password" id="reg-conf" required
+                                            class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none">
+                                    </div>
+                                </div>
+
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <div class="flex items-start gap-3">
+                                        <i data-lucide="shield-check" class="w-5 h-5 text-primary flex-shrink-0"></i>
+                                        <div class="text-sm text-gray-600">
+                                            <p class="font-medium mb-1">Keamanan Akun</p>
+                                            <p>Pastikan password Anda terdiri dari minimal 8 karakter dengan kombinasi
+                                                huruf, angka, dan simbol.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button type="submit"
+                                    class="w-full bg-gradient-to-r from-primary to-primary-dark text-white py-3 rounded-lg font-semibold hover:shadow-xl transition-all shadow-lg">
+                                    Daftar Akun
+                                </button>
+
+                                <div class="text-center pt-6 border-t">
+                                    <p class="text-sm text-gray-600">Sudah punya akun? <a onclick="showPage('login')"
+                                            class="text-primary font-medium hover:text-primary-dark cursor-pointer">Login
+                                            di sini</a></p>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Page -->
+        <section id="contact" class="page-section">
+            <div class="section-padding bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-12 lg:mb-16">
+                        <span class="text-sm font-semibold text-accent uppercase tracking-wider">Hubungi Kami</span>
+                        <h2 class="text-3xl lg:text-4xl font-display font-bold text-gray-900 mt-2">Kontak & Lokasi
+                            Madrasah</h2>
+                        <p class="text-gray-600 max-w-2xl mx-auto mt-4">Kami siap melayani kebutuhan informasi dan
+                            kunjungan Anda ke MA Matholi'ul Falah</p>
+                    </div>
+
+                    <div class="grid lg:grid-cols-2 gap-12">
+                        <!-- Contact Information -->
+                        <div class="space-y-8">
+                            <div
+                                class="bg-gradient-to-r from-primary/5 to-accent/5 p-8 rounded-2xl border border-primary/10">
+                                <div class="flex items-start gap-4">
+                                    <div
+                                        class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                        <i data-lucide="map-pin" class="w-6 h-6 text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 text-lg mb-2">Alamat Lengkap</h4>
+                                        <p class="text-gray-600">
+                                            Jl. Juwana - Trangkil KM. 03<br>
+                                            Ds. Langgenharjo RT. 10 RW. 02<br>
+                                            Kec. Juwana, Kab. Pati 59185<br>
+                                            Jawa Tengah, Indonesia
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-6">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                        <i data-lucide="phone" class="w-6 h-6 text-accent"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900">Telepon & WhatsApp</h4>
+                                        <a href="https://wa.me/62895326361700" target="_blank"
+                                            class="text-primary font-bold text-lg hover:text-primary-dark transition-colors block mt-1">
+                                            0895-3263-61700
+                                        </a>
+                                        <p class="text-sm text-gray-500">Senin-Minggu, 08.00-16.00 WIB</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                        <i data-lucide="mail" class="w-6 h-6 text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900">Email Resmi</h4>
+                                        <p class="text-gray-600">mamafajuwana98@gmail.com</p>
+                                        <p class="text-sm text-gray-500">Respon dalam 1x24 jam</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Social Media -->
+                            <div class="pt-8 border-t">
+                                <h4 class="font-semibold text-gray-900 mb-4">Media Sosial Resmi</h4>
+                                <div class="flex gap-3">
+                                    <a href="https://www.instagram.com/ma.mafajuwana?igsh=ZjRsbnFhdzFscjM4"
+                                        target="_blank"
+                                        class="w-12 h-12 bg-black/5 border border-black/10 backdrop-blur-md text-black rounded-xl flex items-center justify-center hover:bg-primary hover:text-white hover:scale-110 transition-all duration-300 shadow-sm">
+                                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                                    </a>
+                                    <a href="https://www.facebook.com/share/16T25rQ1NJ/" target="_blank"
+                                        class="w-12 h-12 bg-black/5 border border-black/10 backdrop-blur-md text-black rounded-xl flex items-center justify-center hover:bg-primary hover:text-white hover:scale-110 transition-all duration-300 shadow-sm">
+                                        <i data-lucide="facebook" class="w-5 h-5"></i>
+                                    </a>
+                                    <a href="https://youtube.com/@ma.mafajuwana?feature=shared" target="_blank"
+                                        class="w-12 h-12 bg-black/5 border border-black/10 backdrop-blur-md text-black rounded-xl flex items-center justify-center hover:bg-primary hover:text-white hover:scale-110 transition-all duration-300 shadow-sm">
+                                        <i data-lucide="youtube" class="w-5 h-5"></i>
+                                    </a>
+                                    <a href="https://www.tiktok.com/@ma_mafajuwana" target="_blank"
+                                        class="w-12 h-12 bg-black/5 border border-black/10 backdrop-blur-md text-black rounded-xl flex items-center justify-center hover:bg-primary hover:text-white hover:scale-110 transition-all duration-300 shadow-sm font-bold text-[10px] uppercase tracking-tighter">
+                                        TikTok
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Map -->
+                        <div class="space-y-6">
+                            <div class="rounded-2xl overflow-hidden shadow-xl h-96">
+                                <iframe
+                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15849.208154101487!2d111.13543169300693!3d-6.683788258673801!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e76d91544331e2b%3A0x64f434a90c23668a!2sLanggenharjo%2C%20Juwana%2C%20Pati%20Regency%2C%20Central%20Java!5e0!3m2!1sen!2sid!4v1710000000000!5m2!1sen!2sid"
+                                    width="100%" height="100%" style="border:0;" allowfullscreen
+                                    loading="lazy"></iframe>
+                            </div>
+
+                            <div class="bg-gray-50 p-6 rounded-2xl">
+                                <div class="flex items-start gap-4">
+                                    <i data-lucide="clock" class="w-6 h-6 text-primary flex-shrink-0"></i>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900 mb-2">Jam Operasional</h4>
+                                        <ul class="space-y-1 text-sm text-gray-600">
+                                            <li class="flex justify-between">
+                                                <span>Senin - Kamis:</span>
+                                                <span class="font-medium">08.00 - 14.00 WIB</span>
+                                            </li>
+                                            <li class="flex justify-between">
+                                                <span>Sabtu - Minggu:</span>
+                                                <span class="font-medium">08.00 - 11.30 WIB</span>
+                                            </li>
+                                            <li class="flex justify-between">
+                                                <span>Jumat:</span>
+                                                <span class="font-medium">Libur</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Panel -->
+        <section id="admin-panel" class="page-section min-h-screen bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+                    <!-- Admin Header -->
+                    <div class="bg-gradient-to-r from-primary to-primary-dark p-8">
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                            <div>
+                                <h2 class="text-2xl lg:text-3xl font-display font-bold text-white mb-2">Admin Dashboard
+                                </h2>
+                                <p class="text-white/80">Manajemen Data Pendaftar & Sistem Madrasah</p>
+                            </div>
+                            <div class="flex gap-3">
+                                <button onclick="exportCSV()"
+                                    class="bg-white text-primary px-6 py-2 rounded-lg font-semibold hover:bg-gray-100 transition-all flex items-center gap-2">
+                                    <i data-lucide="download" class="w-4 h-4"></i> Ekspor Data
+                                </button>
+                                <button onclick="window.location.reload()"
+                                    class="bg-white/20 text-white px-6 py-2 rounded-lg font-semibold hover:bg-white/30 transition-all border border-white/30">
+                                    Logout
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="p-8">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
+                            <div class="bg-gray-50 p-6 rounded-xl border">
+                                <div class="text-3xl font-bold text-primary mb-1" id="stat-total">0</div>
+                                <div class="text-sm text-gray-600">Total Pendaftar</div>
+                            </div>
+                            <div class="bg-green-50 p-6 rounded-xl border border-green-100">
+                                <div class="text-3xl font-bold text-green-600 mb-1" id="stat-accepted">0</div>
+                                <div class="text-sm text-green-700">Diterima</div>
+                            </div>
+                            <div class="bg-amber-50 p-6 rounded-xl border border-amber-100">
+                                <div class="text-3xl font-bold text-amber-600 mb-1" id="stat-pending">0</div>
+                                <div class="text-sm text-amber-700">Menunggu Verifikasi</div>
+                            </div>
+                        </div>
+
+                        <!-- Data Table -->
+                        <div class="overflow-x-auto rounded-xl border">
+                            <table class="w-full">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase">
+                                            Nama Pendaftar</th>
+                                        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase">
+                                            Asal Sekolah</th>
+                                        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase">
+                                            Kontak</th>
+                                        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase">
+                                            Status</th>
+                                        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase">
+                                            Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="registrations-table" class="divide-y divide-gray-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="main-footer" class="bg-gray-900 text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-4 gap-8 lg:gap-12 mb-12">
+                <!-- Brand -->
+                <div class="lg:col-span-2">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div
+                            class="w-12 h-12 bg-gradient-to-br from-primary to-primary-dark rounded-xl flex items-center justify-center">
+                            <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <span class="text-2xl font-display font-bold">MA Matholi'ul Falah</span>
+                            <div class="text-xs text-gray-400 uppercase tracking-wider font-medium mt-1">Madrasah Aliyah
+                                Terpadu</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 max-w-md leading-relaxed">
+                        Lembaga pendidikan Islam yang membentuk generasi berakhlak mulia dengan mengintegrasikan
+                        kurikulum nasional, pendidikan agama, dan pengembangan karakter berbasis nilai-nilai Islam.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-semibold text-lg mb-6">Tautan Cepat</h4>
+                    <ul class="space-y-3">
+                        <li><a onclick="showPage('home')"
+                                class="text-gray-400 hover:text-white transition-colors cursor-pointer">Beranda</a></li>
+                        <li><a onclick="showPage('about')"
+                                class="text-gray-400 hover:text-white transition-colors cursor-pointer">Profil
+                                Madrasah</a></li>
+                        <li><a onclick="showPage('teachers')"
+                                class="text-gray-400 hover:text-white transition-colors cursor-pointer">Guru & Tenaga
+                                Kependidikan</a></li>
+                        <li><a onclick="showPage('ppdb')"
+                                class="text-gray-400 hover:text-white transition-colors cursor-pointer">Penerimaan
+                                Siswa</a></li>
+                        <li><a onclick="showPage('contact')"
+                                class="text-gray-400 hover:text-white transition-colors cursor-pointer">Kontak Kami</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-white font-semibold text-lg mb-6">Kontak</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-primary flex-shrink-0 mt-0.5"></i>
+                            <span class="text-gray-400 text-sm">Jl. Juwana - Trangkil KM. 03, Ds. Langgenharjo, Juwana,
+                                Pati 59185</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-5 h-5 text-primary"></i>
+                            <span class="text-gray-400">0895-3263-61700</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="mail" class="w-5 h-5 text-primary"></i>
+                            <span class="text-gray-400">mamafajuwana98@gmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom -->
+            <div class="pt-8 border-t border-gray-800 flex flex-col lg:flex-row justify-between items-center gap-4">
+                <div class="text-gray-400 text-sm">
+                    &copy; 2026 MA Matholi'ul Falah. Hak Cipta Dilindungi.
+                </div>
+                <div class="flex items-center gap-4">
+                    <span class="text-gray-400 text-sm">Terakreditasi A</span>
+                    <div class="flex gap-2">
+                        <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                        <div class="text-xs text-green-400">Online</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Admin Modal -->
+    <div id="admin-modal"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl p-8 max-w-sm w-full shadow-2xl animate-fadeIn">
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="lock" class="w-8 h-8 text-primary"></i>
+                </div>
+                <h3 class="text-xl font-display font-bold text-gray-900 mb-2">Admin Access</h3>
+                <p class="text-sm text-gray-600">Masukkan password untuk mengakses dashboard admin</p>
+            </div>
+
+            <input type="password" id="admin-password" placeholder="Masukkan password admin"
+                class="w-full px-4 py-3 rounded-lg border border-gray-300 mb-4 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
+
+            <div class="flex gap-3">
+                <button onclick="closeAdminModal()"
+                    class="flex-1 py-3 text-gray-600 font-medium rounded-lg border hover:bg-gray-50 transition-colors">Batal</button>
+                <button onclick="verifyAdmin()"
+                    class="flex-1 bg-gradient-to-r from-primary to-primary-dark text-white py-3 rounded-lg font-medium hover:shadow-lg transition-all">Login</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize icons
+        lucide.createIcons();
+
+        // Database setup (simplified version)
+        const DB_KEY = 'ma_mf_data';
+        const USER_KEY = 'ma_mf_auth';
+
+        function getDB() {
+            return JSON.parse(localStorage.getItem(DB_KEY)) || [];
+        }
+
+        function saveDB(data) {
+            localStorage.setItem(DB_KEY, JSON.stringify(data));
+        }
+
+        // Page navigation
+        function showPage(id) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show target page
+            const target = document.getElementById(id);
+            if (target) {
+                target.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Hide mobile menu if open
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenu) {
+                mobileMenu.classList.add('hidden');
+            }
+
+            // Show/hide footer based on page
+            const footer = document.getElementById('main-footer');
+            const noFooterPages = ['register-form', 'login', 'register', 'admin-panel'];
+            if (footer) {
+                footer.style.display = noFooterPages.includes(id) ? 'none' : 'block';
+            }
+
+            // Update active nav
+            updateActiveNav(id);
+        }
+
+        function updateActiveNav(pageId) {
+            const navLinks = document.querySelectorAll('nav a, nav button');
+            navLinks.forEach(link => {
+                link.classList.remove('text-primary', 'font-semibold');
+                if (link.onclick && link.onclick.toString().includes(`'${pageId}'`)) {
+                    link.classList.add('text-primary', 'font-semibold');
+                }
+            });
+        }
+
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        if (mobileMenuButton) {
+            mobileMenuButton.addEventListener('click', () => {
+                const menu = document.getElementById('mobile-menu');
+                menu.classList.toggle('hidden');
+            });
+        }
+
+        // Notification system
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const icon = document.getElementById('notif-icon');
+            const messageEl = document.getElementById('notif-message');
+
+            if (!notification || !icon || !messageEl) return;
+
+            // Set message
+            messageEl.textContent = message;
+
+            // Set icon and color
+            let iconName = 'check-circle';
+            let borderColor = 'border-emerald-500';
+
+            switch (type) {
+                case 'error':
+                    iconName = 'x-circle';
+                    borderColor = 'border-red-500';
+                    break;
+                case 'info':
+                    iconName = 'info';
+                    borderColor = 'border-blue-500';
+                    break;
+                case 'warning':
+                    iconName = 'alert-triangle';
+                    borderColor = 'border-amber-500';
+                    break;
+            }
+
+            // Update icon
+            icon.innerHTML = `<i data-lucide="${iconName}" class="w-5 h-5"></i>`;
+            lucide.createIcons();
+
+            // Update border color
+            notification.className = notification.className.replace(/border-(emerald|red|blue|amber)-\d+/, '');
+            notification.classList.add(borderColor);
+
+            // Show notification
+            notification.classList.remove('translate-x-full');
+            notification.classList.add('translate-x-0');
+
+            // Auto hide
+            setTimeout(hideNotification, 4000);
+        }
+
+        function hideNotification() {
+            const notification = document.getElementById('notification');
+            if (notification) {
+                notification.classList.remove('translate-x-0');
+                notification.classList.add('translate-x-full');
+            }
+        }
+
+        // Admin access (secret clicks on logo)
+        let adminClickCount = 0;
+        let lastClickTime = 0;
+
+        function handleSecretClick() {
+            const now = Date.now();
+            if (now - lastClickTime > 2000) {
+                adminClickCount = 0;
+            }
+            adminClickCount++;
+            lastClickTime = now;
+
+            if (adminClickCount === 5) {
+                adminClickCount = 0;
+                document.getElementById('admin-modal').classList.remove('hidden');
+                showNotification('Admin access unlocked', 'info');
+            }
+        }
+
+        function closeAdminModal() {
+            document.getElementById('admin-modal').classList.add('hidden');
+            document.getElementById('admin-password').value = '';
+        }
+
+        function verifyAdmin() {
+            const password = document.getElementById('admin-password').value;
+            if (password === 'admin123' || password === '') {
+                closeAdminModal();
+                showPage('admin-panel');
+                showNotification('Login admin berhasil', 'success');
+                renderAdminPanel();
+            } else {
+                showNotification('Password salah', 'error');
+            }
+        }
+
+        // Form handling
+        document.addEventListener('DOMContentLoaded', function () {
+            // Registration form
+            const biodataForm = document.getElementById('biodata-form');
+            if (biodataForm) {
+                biodataForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+
+                    const formData = new FormData(this);
+                    const data = getDB();
+
+                    const newEntry = {
+                        id: Date.now(),
+                        nama: formData.get('nama'),
+                        asal: formData.get('asal'),
+                        whatsapp: formData.get('whatsapp'),
+                        jk: formData.get('jk'),
+                        alamat: formData.get('alamat'),
+                        status: 'pending',
+                        tanggal: new Date().toLocaleDateString('id-ID'),
+                        waktu: new Date().toLocaleTimeString('id-ID')
+                    };
+
+                    data.push(newEntry);
+                    saveDB(data);
+
+                    showNotification('Pendaftaran berhasil dikirim!', 'success');
+                    this.reset();
+                    showPage('home');
+                });
+            }
+
+            // Login form
+            const loginForm = document.getElementById('form-login');
+            if (loginForm) {
+                loginForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    const username = document.getElementById('log-user').value;
+                    const password = document.getElementById('log-pass').value;
+
+                    if (username && password) {
+                        showNotification('Login berhasil!', 'success');
+                        showPage('register-form');
+                    } else {
+                        showNotification('Harap isi semua field', 'error');
+                    }
+                });
+            }
+
+            // Register form
+            const regForm = document.getElementById('form-reg');
+            if (regForm) {
+                regForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    const password = document.getElementById('reg-pass').value;
+                    const confirm = document.getElementById('reg-conf').value;
+
+                    if (password !== confirm) {
+                        showNotification('Password tidak cocok', 'error');
+                        return;
+                    }
+
+                    showNotification('Akun berhasil dibuat!', 'success');
+                    showPage('login');
+                });
+            }
+
+            // File upload
+            const fileUpload = document.getElementById('file-upload');
+            if (fileUpload) {
+                fileUpload.addEventListener('change', function () {
+                    const fileNames = document.getElementById('file-names');
+                    if (fileNames) {
+                        const files = Array.from(this.files).map(f => f.name);
+                        fileNames.textContent = `File terpilih: ${files.join(', ')}`;
+                    }
+                });
+            }
+
+            // Initialize
+            updateActiveNav('home');
+        });
+
+        // Admin panel functions
+        function renderAdminPanel() {
+            const data = getDB();
+            const tbody = document.getElementById('registrations-table');
+            const statTotal = document.getElementById('stat-total');
+            const statAccepted = document.getElementById('stat-accepted');
+            const statPending = document.getElementById('stat-pending');
+
+            if (statTotal) statTotal.textContent = data.length;
+            if (statAccepted) statAccepted.textContent = data.filter(d => d.status === 'diterima').length;
+            if (statPending) statPending.textContent = data.filter(d => d.status === 'pending').length;
+
+            if (tbody) {
+                if (data.length === 0) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="5" class="px-6 py-12 text-center text-gray-500">
+                                <i data-lucide="database" class="w-12 h-12 mx-auto mb-3 text-gray-300"></i>
+                                <p class="text-sm">Belum ada data pendaftar</p>
+                            </td>
+                        </tr>
+                    `;
+                    lucide.createIcons();
+                    return;
+                }
+
+                tbody.innerHTML = data.map(item => `
+                    <tr class="hover:bg-gray-50 transition-colors">
+                        <td class="px-6 py-4">
+                            <div class="font-medium text-gray-900">${item.nama}</div>
+                            <div class="text-xs text-gray-500">${item.tanggal} ${item.waktu}</div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="text-sm text-gray-900">${item.asal}</div>
+                            <div class="text-xs text-gray-500">${item.jk}</div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="text-sm font-medium text-primary">${item.whatsapp}</div>
+                            <div class="text-xs text-gray-500 truncate max-w-[150px]">${item.alamat}</div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold ${item.status === 'diterima' ? 'bg-green-100 text-green-800' : item.status === 'ditolak' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800'}">
+                                ${item.status}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-2">
+                                <select onchange="updateStatus(${item.id}, this.value)" class="text-xs border rounded px-2 py-1 outline-none bg-white">
+                                    <option value="pending" ${item.status === 'pending' ? 'selected' : ''}>Pending</option>
+                                    <option value="diterima" ${item.status === 'diterima' ? 'selected' : ''}>Diterima</option>
+                                    <option value="ditolak" ${item.status === 'ditolak' ? 'selected' : ''}>Ditolak</option>
+                                </select>
+                                <button onclick="deleteEntry(${item.id})" class="text-red-400 hover:text-red-600 p-1">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+                lucide.createIcons();
+            }
+        }
+
+        function updateStatus(id, status) {
+            const data = getDB();
+            const index = data.findIndex(item => item.id === id);
+            if (index !== -1) {
+                data[index].status = status;
+                saveDB(data);
+                renderAdminPanel();
+                showNotification(`Status diperbarui ke: ${status}`, 'info');
+            }
+        }
+
+        function deleteEntry(id) {
+            if (confirm('Hapus data pendaftar ini?')) {
+                const data = getDB().filter(item => item.id !== id);
+                saveDB(data);
+                renderAdminPanel();
+                showNotification('Data berhasil dihapus', 'success');
+            }
+        }
+
+        function exportCSV() {
+            const data = getDB();
+            if (data.length === 0) {
+                showNotification('Tidak ada data untuk diekspor', 'warning');
+                return;
+            }
+
+            let csv = 'Nama,Asal Sekolah,Jenis Kelamin,WhatsApp,Alamat,Status,Tanggal\n';
+            data.forEach(item => {
+                csv += `"${item.nama}","${item.asal}","${item.jk}","${item.whatsapp}","${item.alamat}","${item.status}","${item.tanggal}"\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `data-pendaftar-${new Date().toISOString().split('T')[0]}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+
+            showNotification('Data berhasil diekspor', 'success');
+        }
+
+        // Make functions available globally
+        window.updateStatus = updateStatus;
+        window.deleteEntry = deleteEntry;
+        window.exportCSV = exportCSV;
+    </script>
+</body>
+
+</html>
